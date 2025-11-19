@@ -1,7 +1,13 @@
 {
   "permissions": {
     "allow": [
-      "Bash(git init:*)"
+      "Bash(git init:*)",
+      "Bash(npx prisma init:*)",
+      "Bash(DATABASE_URL=\"postgresql://bebecomce:dev_password_123@localhost:5432/bebecomce_dev\" npx prisma migrate dev:*)",
+      "Bash(docker-compose logs:*)",
+      "Bash(npx prisma migrate:*)",
+      "Bash(DATABASE_URL=\"postgresql://bebecomce:dev_password_123@127.0.0.1:5432/bebecomce_dev\" npx prisma migrate dev:*)",
+      "Bash(npm install:*)"
     ],
     "deny": [],
     "ask": []
