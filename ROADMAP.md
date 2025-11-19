@@ -39,18 +39,19 @@ A comprehensive plan for building the full-stack e-commerce platform while learn
 
 **Goal**: Build the database schema and core API endpoints
 
-### 2.1 Database Setup
-- [ ] Install and configure Prisma ORM
-- [ ] Design database schema
-  - [ ] Users table (id, email, password, name, role, created_at, updated_at)
-  - [ ] Products table (id, name, description, price, stock, category_id, images, created_at, updated_at)
-  - [ ] Categories table (id, name, slug, description, parent_id)
-  - [ ] Orders table (id, user_id, status, total, created_at, updated_at)
-  - [ ] Order Items table (id, order_id, product_id, quantity, price)
-  - [ ] Cart table (id, user_id, created_at, updated_at)
-  - [ ] Cart Items table (id, cart_id, product_id, quantity)
-- [ ] Create initial migration
-- [ ] Seed database with sample data
+### 2.1 Database Setup ✅ COMPLETED
+- ✅ Install and configure Prisma ORM
+- ✅ Design database schema
+  - ✅ Users table (id, email, password, name, role, created_at, updated_at)
+  - ✅ Products table (id, name, description, price, stock, category_id, images, created_at, updated_at)
+  - ✅ Categories table (id, name, slug, description, parent_id)
+  - ✅ Orders table (id, user_id, status, total, created_at, updated_at)
+  - ✅ Order Items table (id, order_id, product_id, quantity, price)
+  - ✅ Cart table (id, user_id, created_at, updated_at)
+  - ✅ Cart Items table (id, cart_id, product_id, quantity)
+  - ✅ Reviews table (id, user_id, product_id, rating, comment, is_approved)
+- ✅ Create initial migration
+- ✅ Seed database with sample data (admin user, customer, 8 products, 3 categories)
 
 ### 2.2 Authentication & Authorization
 - [ ] Install required packages (bcrypt, @nestjs/jwt, @nestjs/passport)
