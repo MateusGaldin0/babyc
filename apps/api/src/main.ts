@@ -1,4 +1,5 @@
 import { NestFactory } from '@nestjs/core';
+import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
@@ -8,13 +9,26 @@ async function bootstrap() {
   // Enable CORS
   app.enableCors();
 
+  // Enable validation pipes
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
+    }),
+  );
+
   // Swagger API Documentation
   const config = new DocumentBuilder()
     .setTitle('Bebecomce API')
     .setDescription('Baby and kids clothing e-commerce platform API')
     .setVersion('0.1.0')
+    .addBearerAuth()
+    .addTag('health')
+    .addTag('auth')
     .addTag('products')
-    .addTag('users')
+    .addTag('categories')
+    .addTag('cart')
     .addTag('orders')
     .build();
   const document = SwaggerModule.createDocument(app, config);

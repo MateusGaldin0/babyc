@@ -1,6 +1,10 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, UseGuards } from '@nestjs/common';
 import { AppService } from './app.service';
-import { ApiTags, ApiOperation } from '@nestjs/swagger';
+import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
+import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
+import { RolesGuard } from './auth/guards/roles.guard';
+import { Roles } from './auth/decorators/roles.decorator';
+import { UserRole } from '@prisma/client';
 
 @ApiTags('health')
 @Controller()
@@ -21,6 +25,18 @@ export class AppController {
       timestamp: new Date().toISOString(),
       service: 'bebecomce-api',
       version: '0.1.0',
+    };
+  }
+
+  @Get('admin')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(UserRole.ADMIN)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Admin-only endpoint (protected)' })
+  getAdminData() {
+    return {
+      message: 'This is a protected admin-only endpoint',
+      timestamp: new Date().toISOString(),
     };
   }
 }
